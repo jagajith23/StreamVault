@@ -335,54 +335,60 @@ function TitleBody({ media, kind, partial }: { media: Media; kind: TitleKind; pa
           </button>
         )}
 
-        {/* Play, then the smaller actions */}
-        <div className="flex w-full flex-col items-center gap-4 lg:w-auto lg:flex-row lg:items-center lg:gap-6">
-          <Button size="lg" onClick={() => play()} data-tv-autofocus className="relative w-full max-w-[26rem] overflow-hidden lg:w-auto lg:px-10">
-            <Play className="fill-current" /> {resumeLabel}
-            {progress && (
-              <span className="absolute inset-x-8 bottom-[7px] h-[3px] overflow-hidden rounded-full bg-black/15">
-                <span className="block h-full rounded-full bg-black/70" style={{ width: `${Math.round(progress.progress * 100)}%` }} />
-              </span>
-            )}
-          </Button>
-          {trailer && (
-            <Button variant="glass" size="lg" onClick={() => setTrailerOpen(true)} className="hidden lg:inline-flex">
-              <Clapperboard /> Trailer
+        {/* Play and My List, then one frosted strip for the rest */}
+        <div className="flex w-full max-w-[26rem] flex-col gap-3 lg:max-w-none lg:flex-row lg:items-center lg:gap-3">
+          <div className="flex w-full items-center gap-3 lg:w-auto">
+            <Button size="lg" onClick={() => play()} data-tv-autofocus className="relative min-w-0 flex-1 overflow-hidden lg:flex-none lg:px-10">
+              <Play className="fill-current" /> {resumeLabel}
+              {progress && (
+                <span className="absolute inset-x-8 bottom-[7px] h-[3px] overflow-hidden rounded-full bg-black/15">
+                  <span className="block h-full rounded-full bg-black/70" style={{ width: `${Math.round(progress.progress * 100)}%` }} />
+                </span>
+              )}
             </Button>
-          )}
-          <div className="flex justify-center gap-2 lg:gap-1">
-            <ActionButton label={inList ? 'In My List' : 'My List'} onClick={() => toggleFavorite(media.id, kind, genreIdsOf(media))}>
+            <button
+              type="button"
+              onClick={() => toggleFavorite(media.id, kind, genreIdsOf(media))}
+              aria-label={inList ? 'In My List' : 'My List'}
+              aria-pressed={inList}
+              className="press liquid-glass flex h-[50px] w-[50px] shrink-0 items-center justify-center rounded-full text-white"
+            >
               <AnimatePresence mode="wait" initial={false}>
                 <m.span key={String(inList)} initial={{ scale: 0.5, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.5, opacity: 0 }} transition={spring}>
                   {inList ? <Check className="h-[22px] w-[22px]" strokeWidth={2.4} /> : <Plus className="h-[22px] w-[22px]" strokeWidth={2.4} />}
                 </m.span>
               </AnimatePresence>
-            </ActionButton>
+            </button>
+          </div>
+
+          <div className="liquid-glass liquid-glass-clear flex h-[46px] w-full items-stretch divide-x divide-white/15 rounded-full lg:w-auto">
             {trailer && (
-              <ActionButton label="Trailer" onClick={() => setTrailerOpen(true)} className="lg:hidden">
-                <Clapperboard className="h-5 w-5" strokeWidth={2} />
-              </ActionButton>
+              <StripButton label="Trailer" onClick={() => setTrailerOpen(true)}>
+                <Clapperboard className="h-[18px] w-[18px]" strokeWidth={2} />
+              </StripButton>
             )}
-            <ActionButton label={liked ? 'Liked' : 'Like'} onClick={() => void like()}>
-              <ThumbsUp className={cn('h-5 w-5', liked && 'fill-current')} strokeWidth={2} />
-            </ActionButton>
+            <StripButton label={liked ? 'Liked' : 'Like'} onClick={() => void like()}>
+              <ThumbsUp className={cn('h-[18px] w-[18px]', liked && 'fill-current')} strokeWidth={2} />
+            </StripButton>
             {kind === 'movie' && (
-              <ActionButton
+              <StripButton
                 label={movieRecord?.status === 'done' ? 'Downloaded' : movieRecord && movieRecord.status !== 'failed' ? `${movieRecord.total ? Math.round((movieRecord.bytes / movieRecord.total) * 100) : 0}%` : 'Download'}
                 onClick={() => (movieRecord?.status === 'done' ? navigate(`/offline/${encodeURIComponent(movieRecord.id)}`) : setDownload(downloadTarget()))}
               >
                 {movieRecord?.status === 'done' ? (
-                  <CheckCircle2 className="h-5 w-5 text-ios-green" />
+                  <CheckCircle2 className="h-[18px] w-[18px] text-ios-green" />
                 ) : movieRecord && movieRecord.status !== 'failed' ? (
-                  <ProgressRing value={movieRecord.total ? movieRecord.bytes / movieRecord.total : 0} />
+                  <ProgressRing value={movieRecord.total ? movieRecord.bytes / movieRecord.total : 0} size={18} />
                 ) : (
-                  <Download className="h-5 w-5" strokeWidth={2} />
+                  <Download className="h-[18px] w-[18px]" strokeWidth={2} />
                 )}
-              </ActionButton>
+              </StripButton>
             )}
-            <ActionButton label="Share" onClick={() => void share()} className="max-lg:hidden">
-              <Share className="h-5 w-5" strokeWidth={2} />
-            </ActionButton>
+            {wide && (
+              <StripButton label="Share" onClick={() => void share()}>
+                <Share className="h-[18px] w-[18px]" strokeWidth={2} />
+              </StripButton>
+            )}
           </div>
         </div>
 
@@ -474,12 +480,12 @@ function TitleBody({ media, kind, partial }: { media: Media; kind: TitleKind; pa
   )
 }
 
-/** A round frosted button with its name under it, as in iOS's action rows. */
-function ActionButton({ label, onClick, children, className }: { label: string; onClick: () => void; children: React.ReactNode; className?: string }) {
+/** One action in the frosted strip under Play: its icon and name side by side. */
+function StripButton({ label, onClick, children }: { label: string; onClick: () => void; children: React.ReactNode }) {
   return (
-    <button type="button" onClick={onClick} aria-label={label} className={cn('press flex w-[76px] flex-col items-center gap-1.5', className)}>
-      <span className="glass-button flex h-11 w-11 items-center justify-center rounded-full text-white">{children}</span>
-      <span className="t-caption2 font-medium text-white/70">{label}</span>
+    <button type="button" onClick={onClick} aria-label={label} className="press flex min-w-0 flex-1 items-center justify-center gap-2 px-4 text-[14px] font-semibold text-white/90 lg:flex-none lg:px-5">
+      {children}
+      <span className="truncate">{label}</span>
     </button>
   )
 }

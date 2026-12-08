@@ -389,18 +389,18 @@ export function ComingSoonRow({ title, items, loading }: { title: string; items:
 }
 
 /** Top 10: each poster with its place as a big outlined number behind its left edge, like Netflix (the title is in the art). */
-export function TopTenRow({ title, items, loading, kind }: { title: string; items: Media[] | undefined; loading?: boolean; kind?: MediaKind }) {
+export function TopTenRow({ title, items, loading, kind, action }: { title: string; items: Media[] | undefined; loading?: boolean; kind?: MediaKind; action?: ReactNode }) {
   const shown = uniqueTitles((items ?? []).filter((m) => m.poster_path), kind).slice(0, 10)
   // Held open while it loads: a row appearing above the rest pushed them all down
   if (loading && shown.length === 0)
     return (
-      <Row title={title}>
+      <Row title={title} action={action}>
         <TopTenSkeletons />
       </Row>
     )
   if (shown.length < 3) return null
   return (
-    <Row title={title}>
+    <Row title={title} action={action}>
       {shown.map((m, i) => (
         <TitleLink key={`${kindOf(m, kind)}-${m.id}`} item={m} kind={kind} className={cn('group/card press flex shrink-0 items-end', RANK_SIZE)} aria-label={`${i + 1}. ${titleOf(m)}`}>
           {/* The place: an outline in the page's black, the poster laid over its right side */}

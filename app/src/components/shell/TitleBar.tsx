@@ -18,13 +18,12 @@ const LINKS = [
   { to: '/tv', label: 'TV Shows' },
   { to: '/anime', label: 'Anime' },
   { to: '/documentaries', label: 'Documentaries' },
-  { to: '/f1', label: 'F1' },
   { to: '/my-list', label: 'My List' },
 ]
 
-/** A link's section is on screen: the F1 link stays lit on a race and its sessions. */
+/** A link's section is on screen. */
 function isCurrent(to: string, pathname: string): boolean {
-  return to === '/f1' ? pathname === '/f1' || pathname.startsWith('/f1/') : pathname === to
+  return pathname === to
 }
 
 /**

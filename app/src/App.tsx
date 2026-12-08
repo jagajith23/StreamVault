@@ -34,9 +34,6 @@ const screens = {
   myList: () => import('@app/screens/MyListScreen').then((m) => ({ default: m.MyListScreen })),
   premium: () => import('@app/screens/PremiumScreen').then((m) => ({ default: m.PremiumScreen })),
   admin: () => import('@app/screens/AdminScreen').then((m) => ({ default: m.AdminScreen })),
-  f1: () => import('@app/screens/F1Screen').then((m) => ({ default: m.F1Screen })),
-  f1Race: () => import('@app/screens/F1RaceScreen').then((m) => ({ default: m.F1RaceScreen })),
-  f1Player: () => import('@app/screens/F1PlayerScreen').then((m) => ({ default: m.F1PlayerScreen })),
   person: () => import('@app/screens/PersonScreen').then((m) => ({ default: m.PersonScreen })),
   collection: () => import('@app/screens/CollectionScreen').then((m) => ({ default: m.CollectionScreen })),
   browse: () => import('@app/screens/BrowseScreen').then((m) => ({ default: m.BrowseScreen })),
@@ -52,9 +49,6 @@ const ProfileScreen = lazy(screens.profile)
 const MyListScreen = lazy(screens.myList)
 const PremiumScreen = lazy(screens.premium)
 const AdminScreen = lazy(screens.admin)
-const F1Screen = lazy(screens.f1)
-const F1RaceScreen = lazy(screens.f1Race)
-const F1PlayerScreen = lazy(screens.f1Player)
 const PersonScreen = lazy(screens.person)
 const CollectionScreen = lazy(screens.collection)
 const BrowseScreen = lazy(screens.browse)
@@ -119,9 +113,6 @@ export function App() {
                 <Route path="/browse/:slug" element={<BrowseScreen />} />
                 <Route path="/service/:id" element={<ServiceScreen />} />
                 <Route path="/watch/:type/:id" element={<PlayerScreen />} />
-                <Route path="/f1" element={<F1Screen />} />
-                <Route path="/f1/:year/:round" element={<F1RaceScreen />} />
-                <Route path="/watch/f1/:year/:round/:session" element={<F1PlayerScreen />} />
                 <Route path="/offline/:id" element={<OfflinePlayerScreen />} />
                 <Route path="/tv-signin" element={<TvSignInScreen />} />
                 {/* The site's player links here to sign in */}
@@ -314,7 +305,7 @@ function useTvPlaybackRecovery() {
 }
 
 /** The tabs of the top bar: Back from one of them goes Home. */
-const TV_ROOTS = ['/', '/movies', '/tv', '/anime', '/documentaries', '/f1', '/my-list']
+const TV_ROOTS = ['/', '/movies', '/tv', '/anime', '/documentaries', '/my-list']
 
 /**
  * The remote's Back, before the usual: out of an embed's frame back to our

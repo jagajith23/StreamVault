@@ -8,6 +8,7 @@ import { cn } from '@/lib/utils'
 import { FadeImg, PosterGrid, PosterGridSkeleton, TitleLink, kindOf, titleOf, tmdbImg, yearOf } from '@app/components/media'
 import { EmptyState, NavBar, SegmentedControl } from '@app/components/kit'
 import { GenreTiles } from '@app/components/GenreTiles'
+import { onSearchFocusRequest } from '@app/lib/searchFocus'
 
 /** Each one is answered by what it names: a director's films, a studio's, a topic's. */
 const QUICK = ['Christopher Nolan', 'Korean drama', 'Bollywood', 'Studio Ghibli', 'Marvel', 'True crime', 'Shah Rukh Khan', 'Time travel', 'Pixar', 'Star Wars']
@@ -25,6 +26,19 @@ export function SearchScreen() {
     // A wide window arrives here from the top bar's search (or Ctrl K): type straight away
     if (window.matchMedia('(pointer: fine)').matches) inputRef.current?.focus()
   }, [])
+
+  // The tab bar's second tap on Search: cursor in the field, keyboard up
+  useEffect(
+    () =>
+      onSearchFocusRequest(() => {
+        const input = inputRef.current
+        if (!input) return
+        input.focus()
+        input.select()
+        window.scrollTo({ top: 0, behavior: 'smooth' })
+      }),
+    []
+  )
 
   useEffect(() => {
     const timer = setTimeout(() => {

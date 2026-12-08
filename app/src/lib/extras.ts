@@ -232,6 +232,26 @@ export function fetchServicePage(provider: OTTProvider, kind: 'movie' | 'tv', so
 }
 
 /**
+ * What is trending on a streaming service right now: its films and shows by
+ * current popularity (TMDB's popularity is a recent-activity score, not
+ * all-time), merged into one list, most popular first.
+ */
+export async function fetchServiceTrending(provider: OTTProvider): Promise<Media[]> {
+  const filters = {
+    with_watch_providers: provider.id,
+    watch_region: provider.region,
+    with_watch_monetization_types: 'flatrate',
+    sort_by: 'popularity.desc',
+    'vote_count.gte': '20',
+  }
+  const [movies, shows] = await Promise.all([
+    fetchDiscover('movie', filters).catch(() => [] as Media[]),
+    fetchDiscover('tv', { ...filters, without_genres: NOT_SERIES }).catch(() => [] as Media[]),
+  ])
+  return [...movies, ...shows].filter((m) => m.poster_path).sort((a, b) => (b.popularity ?? 0) - (a.popularity ?? 0)).slice(0, 14)
+}
+
+/**
  * The art on each genre's tile: a well-known title of it, a different one
  * on every tile (the best-rated lists overlap — The Godfather is crime,
  * drama and thriller at once).

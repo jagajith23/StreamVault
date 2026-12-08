@@ -20,7 +20,7 @@ export function serverName(id: string): string {
 }
 
 /**
- * The app's two servers — the embed first, ⚡ Premium last (see servers.ts).
+ * The app's servers — the embeds first, ⚡ Premium last (see servers.ts).
  * `failed` marks the ones that already didn't start this time, so the next
  * pick is obvious.
  */

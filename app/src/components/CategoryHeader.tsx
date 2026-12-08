@@ -7,7 +7,7 @@ import { spring } from '@app/lib/motion'
 import { Logo } from './Logo'
 import { BarBackdrop } from './shell/BarBackdrop'
 
-/** The phone's browse categories — the home page's modes. (F1 has its own tab.) */
+/** The phone's browse categories — the home page's modes. */
 export type Category = 'home' | 'movie' | 'tv' | 'anime' | 'documentary'
 
 const CATEGORIES: { id: Category; label: string; to: string }[] = [

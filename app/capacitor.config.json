@@ -1,6 +1,6 @@
 {
   "appId": "site.streamvault.app",
-  "appName": "StreamVault",
+  "appName": "Matinee",
   "webDir": "dist",
   "server": {
     "hostname": "stream-vault.site",

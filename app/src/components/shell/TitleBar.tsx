@@ -74,7 +74,7 @@ export function TitleBar() {
         <ChevronLeft className="-ml-0.5 h-5 w-5 shrink-0" strokeWidth={2.4} />
       </m.button>
 
-      <Link to="/" className="mr-2 shrink-0 xl:mr-6" aria-label="StreamVault home">
+      <Link to="/" className="mr-2 shrink-0 xl:mr-6" aria-label="Matinee home">
         <Logo />
       </Link>
 

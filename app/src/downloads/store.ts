@@ -129,7 +129,7 @@ export async function startDownload(meta: DownloadMeta, file: PremiumFile): Prom
   const fileName = safeFileName(meta, file)
   const label = meta.mediaType === 'tv' ? `${meta.title} · S${meta.season} E${meta.episode}` : meta.title
   const started = isAndroid
-    ? await SvNative.enqueue({ url: file.url, fileName, title: label, description: 'StreamVault download', wifiOnly: getSettings().wifiOnly })
+    ? await SvNative.enqueue({ url: file.url, fileName, title: label, description: 'Matinee download', wifiOnly: getSettings().wifiOnly })
     : await desktop!.download({ url: file.url, fileName, title: label })
 
   const record: DownloadRecord = {

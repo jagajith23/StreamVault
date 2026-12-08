@@ -287,7 +287,7 @@ function useTvCrashReport() {
     const timer = setTimeout(() => {
       void SvNative.diagnostics?.()
         .then(({ report }) => {
-          if (report) toast('StreamVault ran into a problem last time', { description: report, duration: 15_000 })
+          if (report) toast('Matinee ran into a problem last time', { description: report, duration: 15_000 })
         })
         .catch(() => {})
     }, 2500)

@@ -81,7 +81,7 @@ export function UpdatePrompt() {
               Update available
             </h2>
             <p id="update-text" className="t-subhead mb-5 text-label-2">
-              StreamVault {update.version} is ready
+              Matinee {update.version} is ready
               {update.assetSize ? ` (${formatBytes(update.assetSize)})` : ''}. You have {APP_VERSION}.
             </p>
 

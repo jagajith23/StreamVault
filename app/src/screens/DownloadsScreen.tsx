@@ -79,7 +79,7 @@ export function DownloadsScreen() {
                   <m.div className="h-full rounded-full bg-tint" initial={{ width: 0 }} animate={{ width: `${usedShare}%` }} transition={{ duration: 0.8, ease: 'easeOut' }} />
                 </div>
                 <p className="t-footnote mt-2 flex justify-between gap-3 text-label-2">
-                  <span>StreamVault · {formatBytes(used)}</span>
+                  <span>Matinee · {formatBytes(used)}</span>
                   {free ? <span>{formatBytes(free)} available</span> : null}
                 </p>
               </div>

@@ -34,7 +34,7 @@ export function useInstallUpdate(): { state: InstallState; install: (release: Ap
         setState({ phase: 'installing' })
         const result = await SvNative.installApk({ path })
         if (result.needsPermission) {
-          setState({ phase: 'error', message: 'Allow StreamVault to install apps in the screen that opened, then tap Update again.' })
+          setState({ phase: 'error', message: 'Allow Matinee to install apps in the screen that opened, then tap Update again.' })
           return
         }
         setState({ phase: 'idle' })
@@ -61,7 +61,7 @@ async function downloadApk(release: AppRelease, setState: (state: InstallState) 
   const { id, path } = await SvNative.enqueue({
     url: release.assetUrl!,
     fileName: `StreamVault-${release.version}.apk`,
-    title: `StreamVault ${release.version}`,
+    title: `Matinee ${release.version}`,
     description: 'App update',
     folder: 'updates',
   })

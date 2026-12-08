@@ -116,7 +116,7 @@ function Hero() {
           <Zap className="h-9 w-9 fill-current" />
         </m.span>
       </div>
-      <h1 className="t-title1 lg:text-[34px] lg:leading-[41px]">StreamVault Premium</h1>
+      <h1 className="t-title1 lg:text-[34px] lg:leading-[41px]">Matinee Premium</h1>
       <p className="t-subhead mt-1.5 max-w-sm text-label-2">
         Free — just ask. A GitHub star is welcome, never required.
       </p>
@@ -192,7 +192,7 @@ function RequestFlow() {
             </IconTile>
           }
           label="Star on GitHub"
-          detail="Free, and it helps people find StreamVault. Then add your username below."
+          detail="Free, and it helps people find Matinee. Then add your username below."
         />
       </ListSection>
 

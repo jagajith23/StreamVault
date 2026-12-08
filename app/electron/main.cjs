@@ -306,7 +306,7 @@ function createWindow() {
     minWidth: 380,
     minHeight: 560,
     backgroundColor: '#08080b',
-    title: 'StreamVault',
+    title: 'Matinee',
     icon: path.join(__dirname, 'icon.png'),
     autoHideMenuBar: true,
     // The app draws its own title bar (drag area + window buttons) — see TitleBar.tsx

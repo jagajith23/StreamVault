@@ -1,6 +1,6 @@
-# StreamVault app (Linux, Android, Windows)
+# Matinee (Linux, Android, Windows)
 
-A compact, app-style StreamVault built from the website's own code. Downloads
+The StreamVault website's app: a compact, app-style Matinee built from the website's own code. The user-facing name is Matinee; the package id (`site.streamvault.app`), the update feed, the `X-StreamVault-Client` header and the installer file names keep the StreamVault name so existing installs keep updating. Downloads
 and install steps are in the [main README](../docs/README.md#-streamvault-apps).
 
 ```

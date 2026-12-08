@@ -60,7 +60,7 @@ export function FloatingNav({ items, label, className }: FloatingNavProps) {
             'focus-visible:ring-2 focus-visible:ring-white/80',
             item.active
               ? 'gap-2 px-[18px] text-[15px] font-semibold leading-none text-black'
-              : 'liquid-glass w-11 text-white/90 [-webkit-backdrop-filter:none] [backdrop-filter:none]'
+              : 'liquid-glass w-11 text-white/90 [backdrop-filter:none]'
           )
           const content = (
             <>

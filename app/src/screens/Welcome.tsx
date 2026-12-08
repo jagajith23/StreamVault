@@ -48,7 +48,7 @@ export function Welcome() {
         </h1>
         <p className="t-body mt-3 text-label-2">Stream in HD, keep your list and progress in step with the website, and download for offline viewing.</p>
         <p className="t-footnote mt-5 text-label-3">
-          StreamVault doesn&apos;t host any video — titles play from third-party servers. By continuing you agree to use it only for content you have the right to watch.
+          Matinee doesn&apos;t host any video — titles play from third-party servers. By continuing you agree to use it only for content you have the right to watch.
         </p>
         <Button size="lg" onClick={() => updateSettings({ acceptedTerms: true })} className="mt-6 w-full">
           Get Started

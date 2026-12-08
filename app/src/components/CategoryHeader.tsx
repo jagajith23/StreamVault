@@ -68,7 +68,7 @@ export function CategoryPills({ active, className }: { active: Category; classNa
             aria-current={isActive ? 'page' : undefined}
             className={cn(
               'relative flex h-[30px] shrink-0 items-center rounded-full px-3.5 text-[13.5px] font-semibold transition-colors',
-              isActive ? 'text-black' : 'liquid-glass text-white/90'
+              isActive ? 'text-black' : 'liquid-glass liquid-glass-clear text-white/90'
             )}
           >
             {isActive && <m.span layoutId="category-pill" transition={spring} className="absolute inset-0 -z-10 rounded-full bg-white" />}

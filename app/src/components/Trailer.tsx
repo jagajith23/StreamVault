@@ -2,7 +2,7 @@ import { useEffect } from 'react'
 import { createPortal } from 'react-dom'
 import { useQuery } from '@tanstack/react-query'
 import { AnimatePresence, m } from 'framer-motion'
-import { X } from 'lucide-react'
+import { X } from '@/components/icons'
 import { fetchTrailer, type Trailer } from '@app/lib/extras'
 
 /** The title's trailer, when it has one — asked once a day per title. */

@@ -40,6 +40,7 @@ const screens = {
   person: () => import('@app/screens/PersonScreen').then((m) => ({ default: m.PersonScreen })),
   collection: () => import('@app/screens/CollectionScreen').then((m) => ({ default: m.CollectionScreen })),
   browse: () => import('@app/screens/BrowseScreen').then((m) => ({ default: m.BrowseScreen })),
+  service: () => import('@app/screens/ServiceScreen').then((m) => ({ default: m.ServiceScreen })),
   tvSignIn: () => import('@app/tv/TvSignInScreen').then((m) => ({ default: m.TvSignInScreen })),
 }
 const TitleScreen = lazy(screens.title)
@@ -57,6 +58,7 @@ const F1PlayerScreen = lazy(screens.f1Player)
 const PersonScreen = lazy(screens.person)
 const CollectionScreen = lazy(screens.collection)
 const BrowseScreen = lazy(screens.browse)
+const ServiceScreen = lazy(screens.service)
 const TvSignInScreen = lazy(screens.tvSignIn)
 
 /** Screens that own the whole display — no bars. */
@@ -115,6 +117,7 @@ export function App() {
                 <Route path="/person/:id" element={<PersonScreen />} />
                 <Route path="/collection/:id" element={<CollectionScreen />} />
                 <Route path="/browse/:slug" element={<BrowseScreen />} />
+                <Route path="/service/:id" element={<ServiceScreen />} />
                 <Route path="/watch/:type/:id" element={<PlayerScreen />} />
                 <Route path="/f1" element={<F1Screen />} />
                 <Route path="/f1/:year/:round" element={<F1RaceScreen />} />

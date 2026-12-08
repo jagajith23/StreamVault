@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Github, Heart, Shield } from 'lucide-react';
+import { Github, Heart, Shield } from '@/components/icons';
 import { GITHUB_REPO_URL } from '@/lib/config';
 
 export function Footer() {

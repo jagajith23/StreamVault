@@ -1,4 +1,5 @@
 import type { Media } from '@/lib/config'
+import type { OTTProvider } from '@/lib/ottProviders'
 import { NOT_SERIES, fetchDiscover, today } from './catalog'
 
 /*
@@ -208,6 +209,25 @@ export function fetchGenrePage(genre: BrowseGenre, kind: 'movie' | 'tv', sort: B
   }
   if (sort === 'new') filters[`${date}.lte`] = today()
   if (kind === 'tv') filters.without_genres = genre.slug === 'animation' ? NOT_SERIES : `16,${NOT_SERIES}`
+  return fetchDiscover(kind, filters)
+}
+
+/**
+ * One page of what a streaming service has (TMDB's watch providers, free with
+ * the subscription — `flatrate` — in the service's region), in the order asked for.
+ */
+export function fetchServicePage(provider: OTTProvider, kind: 'movie' | 'tv', sort: BrowseSort, page: number): Promise<Media[]> {
+  const date = kind === 'movie' ? 'primary_release_date' : 'first_air_date'
+  const filters: Record<string, string> = {
+    with_watch_providers: provider.id,
+    watch_region: provider.region,
+    with_watch_monetization_types: 'flatrate',
+    page: String(page),
+    sort_by: sort === 'top' ? 'vote_average.desc' : sort === 'new' ? `${date}.desc` : 'popularity.desc',
+    'vote_count.gte': VOTE_FLOOR[kind][sort],
+  }
+  if (sort === 'new') filters[`${date}.lte`] = today()
+  if (kind === 'tv') filters.without_genres = NOT_SERIES
   return fetchDiscover(kind, filters)
 }
 

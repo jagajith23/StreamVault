@@ -1,6 +1,6 @@
 import { useNavigate } from 'react-router-dom'
 import { m } from 'framer-motion'
-import { AlertTriangle, Check, Lock, Zap } from 'lucide-react'
+import { AlertTriangle, Check, Lock, Zap } from '@/components/icons'
 import { CONFIG, DEBRID_SERVER_ID } from '@/lib/config'
 import { usePremiumAccess } from '@/hooks/usePremiumAccess'
 import { cn } from '@/lib/utils'

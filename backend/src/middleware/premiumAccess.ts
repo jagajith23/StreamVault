@@ -29,6 +29,14 @@ function refuse(res: Response, decision: Exclude<PremiumDecision, 'granted'>) {
  * lib/userAccess and lib/clientKind.
  */
 export const requirePremiumAccess: RequestHandler = (req: Request, res: Response, next: NextFunction) => {
+  // Personal instance: a backend run on your own machine with your own
+  // DEBRID_API_KEY (the website/app point only /debrid/* at it, via
+  // VITE_DEBRID_API_URL). Nobody else can reach it, so there is nothing to
+  // gate. Never honoured in production, where the key is shared.
+  if (process.env.PREMIUM_OPEN_ACCESS === 'true' && process.env.NODE_ENV !== 'production') {
+    req.admin = { role: 'admin' }
+    return next()
+  }
   const header = req.headers.authorization
   if (!header?.startsWith('Bearer ')) return refuse(res, 'sign-in-required')
   const token = header.slice('Bearer '.length).trim()

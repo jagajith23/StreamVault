@@ -1,6 +1,7 @@
 import { useQuery } from '@tanstack/react-query'
 import { useAuth0 } from '@auth0/auth0-react'
 import { fetchMyAccess, type PremiumReason } from '@/lib/api'
+import { DEBRID_API_URL } from '@/lib/debridApi'
 import { useIsAdmin } from './useIsAdmin'
 
 export interface PremiumAccessState {
@@ -39,6 +40,8 @@ export function usePremiumAccess(): PremiumAccessState {
     retry: 1,
   })
 
+  // Premium served by the viewer's own backend (VITE_DEBRID_API_URL): nothing to approve.
+  if (DEBRID_API_URL) return { premium: true, reason: 'granted', admin: true, suspended: false, downloads: true, loading: false }
   if (admin) return { premium: true, reason: 'granted', admin: true, suspended: false, downloads: true, loading: false }
   if (!isAuthenticated) {
     return { premium: false, reason: 'sign-in-required', admin: false, suspended: false, downloads: false, loading: false }

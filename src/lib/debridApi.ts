@@ -6,7 +6,13 @@
  * itself streams straight from Real-Debrid to the browser.
  */
 
-const API_BASE = import.meta.env.VITE_API_URL || 'http://localhost:4000'
+/**
+ * `VITE_DEBRID_API_URL` points only /debrid/* at another backend (your own,
+ * with your own Real-Debrid key and PREMIUM_OPEN_ACCESS=true) while the rest
+ * of the API stays on VITE_API_URL.
+ */
+export const DEBRID_API_URL: string | undefined = import.meta.env.VITE_DEBRID_API_URL || undefined
+const API_BASE = DEBRID_API_URL || import.meta.env.VITE_API_URL || 'http://localhost:4000'
 
 // ---------------------------------------------------------------------------
 // Shared types (mirrors backend/src/lib/debrid.ts)

@@ -18,7 +18,7 @@ export const CREDITS: Credit[] = [
   { name: 'OpenSubtitles', role: 'Subtitles', url: 'https://www.opensubtitles.com' },
   { name: 'Solar Icons', role: 'Icons, by 480 Design', license: 'CC BY 4.0', url: 'https://github.com/480-Design/Solar-Icon-Set' },
   { name: 'Remix Icon', role: 'The GitHub mark', license: 'Apache 2.0', url: 'https://remixicon.com' },
-  { name: 'Gilroy', role: 'Typeface, by Radomir Tinkov', license: 'licensed for web and app use', url: 'https://www.radomirtinkov.com' },
+  { name: 'Poppins', role: 'Typeface, by Indian Type Foundry', license: 'SIL OFL 1.1', url: 'https://github.com/itfoundry/Poppins' },
 ]
 
 /** TMDB's required notice. */

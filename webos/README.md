@@ -126,8 +126,7 @@ TV mode (`app/src/tv/`, shared with Android TV) plus, on webOS only:
 - **Like** is a round button like My List;
 - the tabs under a title and Search's All / Movies / Shows filter are text tabs
   (`TvTabs`), not the phone's segmented control;
-- text is larger (`WEBOS_FONT_SCALE`) and set in **Poppins** (SIL OFL, bundled
-  from `@fontsource/poppins`) instead of Gilroy.
+- text is larger (`WEBOS_FONT_SCALE`), set in the app's own typeface (Poppins).
 
 ## Sign-in and Premium
 

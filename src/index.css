@@ -1,21 +1,19 @@
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
 
-/* Gilroy, bundled (src/assets/fonts, Latin subset, woff2). The website and the
+/* Poppins, bundled (src/assets/fonts, Latin subset, woff2, SIL OFL). The website and the
    app both build from this file, so both ship the same files — no font host,
-   and the app works offline. Glyphs outside the subset (Devanagari, CJK...)
+   and the app works offline. Glyphs outside the subset (Devanagari, Tamil, CJK...)
    fall through to the system font. `swap`: text shows at once in the
-   fallback and switches when the file arrives. The ascent/descent overrides
-   re-centre the text in its line box: Gilroy's own metrics (774 up, 226 down
-   of 1000) sit the letters about 1px high in buttons and pills; this puts the
-   middle of its capitals and small letters on the box's middle. */
-@font-face { font-family: 'Gilroy'; font-weight: 300; font-style: normal; font-display: swap; ascent-override: 82.5%; descent-override: 17.5%; src: url('./assets/fonts/Gilroy-Light.woff2') format('woff2'); }
-@font-face { font-family: 'Gilroy'; font-weight: 400; font-style: normal; font-display: swap; ascent-override: 82.5%; descent-override: 17.5%; src: url('./assets/fonts/Gilroy-Regular.woff2') format('woff2'); }
-@font-face { font-family: 'Gilroy'; font-weight: 500; font-style: normal; font-display: swap; ascent-override: 82.5%; descent-override: 17.5%; src: url('./assets/fonts/Gilroy-Medium.woff2') format('woff2'); }
-@font-face { font-family: 'Gilroy'; font-weight: 600; font-style: normal; font-display: swap; ascent-override: 82.5%; descent-override: 17.5%; src: url('./assets/fonts/Gilroy-SemiBold.woff2') format('woff2'); }
-@font-face { font-family: 'Gilroy'; font-weight: 700; font-style: normal; font-display: swap; ascent-override: 82.5%; descent-override: 17.5%; src: url('./assets/fonts/Gilroy-Bold.woff2') format('woff2'); }
-@font-face { font-family: 'Gilroy'; font-weight: 800; font-style: normal; font-display: swap; ascent-override: 82.5%; descent-override: 17.5%; src: url('./assets/fonts/Gilroy-ExtraBold.woff2') format('woff2'); }
-@font-face { font-family: 'Gilroy'; font-weight: 900; font-style: normal; font-display: swap; ascent-override: 82.5%; descent-override: 17.5%; src: url('./assets/fonts/Gilroy-Black.woff2') format('woff2'); }
+   fallback and switches when the file arrives. Poppins' own metrics (1050 up, 350 down
+   of 1000) already put the middle of its capitals on the middle of the line box. */
+@font-face { font-family: 'Poppins'; font-weight: 300; font-style: normal; font-display: swap; src: url('./assets/fonts/Poppins-Light.woff2') format('woff2'); }
+@font-face { font-family: 'Poppins'; font-weight: 400; font-style: normal; font-display: swap; src: url('./assets/fonts/Poppins-Regular.woff2') format('woff2'); }
+@font-face { font-family: 'Poppins'; font-weight: 500; font-style: normal; font-display: swap; src: url('./assets/fonts/Poppins-Medium.woff2') format('woff2'); }
+@font-face { font-family: 'Poppins'; font-weight: 600; font-style: normal; font-display: swap; src: url('./assets/fonts/Poppins-SemiBold.woff2') format('woff2'); }
+@font-face { font-family: 'Poppins'; font-weight: 700; font-style: normal; font-display: swap; src: url('./assets/fonts/Poppins-Bold.woff2') format('woff2'); }
+@font-face { font-family: 'Poppins'; font-weight: 800; font-style: normal; font-display: swap; src: url('./assets/fonts/Poppins-ExtraBold.woff2') format('woff2'); }
+@font-face { font-family: 'Poppins'; font-weight: 900; font-style: normal; font-display: swap; src: url('./assets/fonts/Poppins-Black.woff2') format('woff2'); }
 
 /* =======================
    TAILWIND THEME CONFIG
@@ -84,8 +82,8 @@
 
   /* Font families. Tailwind v4 reads --font-*; the v3-era --font-family-*
      names left `font-sans` on the system stack and `font-display` undefined. */
-  --font-sans: Gilroy, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --font-display: Gilroy, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-sans: Poppins, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-display: Poppins, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 
   /* Keyframes */
   --animate-accordion-down: accordion-down 0.2s ease-out;
@@ -270,7 +268,7 @@
 
     body {
       @apply bg-background text-foreground antialiased;
-      font-family: 'Gilroy', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
       /* Fluid base font: scales from 15px @ 320px viewport → 17px @ 1920px viewport */
       font-size: clamp(0.9375rem, 0.875rem + 0.313vw, 1.0625rem);
       letter-spacing: -0.011em;
@@ -358,7 +356,7 @@
     }
 
     h1, h2, h3, h4, h5, h6 {
-      font-family: 'Gilroy', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
       letter-spacing: -0.022em;
     }
 

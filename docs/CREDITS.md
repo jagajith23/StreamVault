@@ -11,4 +11,4 @@ The app and the website show these in the footer and in About. The list lives in
 | [OpenSubtitles](https://www.opensubtitles.com) | Subtitles | |
 | [Solar Icons](https://github.com/480-Design/Solar-Icon-Set) (480 Design) | Icons | CC BY 4.0 |
 | [Remix Icon](https://remixicon.com) | The GitHub mark | Apache 2.0 |
-| Gilroy (Radomir Tinkov) | Typeface | Licensed for web and app use (`src/assets/fonts/README.md`) |
+| [Poppins](https://github.com/itfoundry/Poppins) (Indian Type Foundry) | Typeface | SIL OFL 1.1 (`src/assets/fonts/OFL.txt`) |

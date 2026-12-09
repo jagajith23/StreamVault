@@ -22,17 +22,6 @@ document.documentElement.classList.add(isAndroid ? 'sv-android' : isDesktop ? 's
 registerPremiumStreams()
 // Not top-level: webOS 22's Chromium 87 has no top-level await (89)
 async function boot() {
-  // LG webOS TV: Poppins (bundled, Latin) in place of Gilroy — app.css switches to it under .sv-webos
-  if (import.meta.env.VITE_WEBOS) {
-    await Promise.all([
-      import('@fontsource/poppins/latin-300.css'),
-      import('@fontsource/poppins/latin-400.css'),
-      import('@fontsource/poppins/latin-500.css'),
-      import('@fontsource/poppins/latin-600.css'),
-      import('@fontsource/poppins/latin-700.css'),
-      import('@fontsource/poppins/latin-800.css'),
-    ])
-  }
   // A TV (Android TV / Google TV) gets the remote-driven, big-screen app: settled before the first render
   if (await detectTv()) startTvMode()
   // A tablet in landscape gets the wide layout

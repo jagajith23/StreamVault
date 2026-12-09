@@ -167,8 +167,6 @@ const version = process.env.APP_VERSION || pkg.version
 /** Public values — they ship in the website's bundle too. Overridable for a staging build. */
 const env = {
   VITE_API_URL: process.env.VITE_API_URL || 'https://streamvault-backend-bq9p.onrender.com',
-  /** The LG webOS TV build (main.tsx loads its font; app.css switches to it) */
-  VITE_WEBOS: webos ? 'true' : '',
   VITE_AUTH0_DOMAIN: process.env.VITE_AUTH0_DOMAIN || 'stream-vault.jp.auth0.com',
   VITE_AUTH0_CLIENT_ID: process.env.VITE_AUTH0_CLIENT_ID || 'l9CtScPwZcvX8f7vSs96YyospYnE3P2Y',
   VITE_AUTH0_AUDIENCE: process.env.VITE_AUTH0_AUDIENCE || 'https://streamvault/api',

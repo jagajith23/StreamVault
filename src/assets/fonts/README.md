@@ -1,9 +1,9 @@
-# Gilroy
+# Poppins
 
-Gilroy (Radomir Tinkov / Radomir Tinkov Type Foundry) is a commercial font.
-It is used here under the project owner's own web/app licence — do not reuse
-these files in other projects.
+Poppins (Indian Type Foundry) is licensed under the SIL Open Font License 1.1
+(`OFL.txt`), so it may be used, bundled and redistributed freely.
 
-The files are the licensed `.ttf` weights converted to woff2 and subset to
-Basic Latin, Latin-1, Latin Extended-A and common punctuation (about 15 KB
-each). Declared in `src/index.css`; the website and the app both use them.
+The files are the Latin subset woff2 weights (300–900) from the
+`@fontsource/poppins` package (about 8 KB each). Declared in `src/index.css`;
+the website and the app both use them. Glyphs outside the subset (Devanagari,
+Tamil, CJK...) fall through to the system font.

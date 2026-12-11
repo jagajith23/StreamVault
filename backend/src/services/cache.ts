@@ -161,6 +161,13 @@ export const debrid = createNamespace('debrid', 60 * 60)
 export const f1 = createNamespace('f1', 60 * 60)
 
 /**
+ * Football (lib/football.ts): the list of competitions and a month of one's
+ * matches. Callers set the TTL — half a minute while a match is on, hours once
+ * it's past.
+ */
+export const football = createNamespace('football', 5 * 60)
+
+/**
  * Subtitle searches and files (OpenSubtitles): 12 hours default. A title's
  * subtitles change slowly, and a file never changes once uploaded.
  */

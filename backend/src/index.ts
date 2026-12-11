@@ -28,6 +28,7 @@ import dislikesRouter from './routes/dislikes'
 import debridRouter from './routes/debrid'
 import releasesRouter from './routes/releases'
 import f1Router from './routes/f1'
+import footballRouter from './routes/football'
 import tvLinkRouter from './routes/tvLink'
 import skipSegmentsRouter from './routes/skipSegments'
 import meRouter from './routes/me'
@@ -136,6 +137,7 @@ app.use('/debrid', debridRouter)
 app.use('/premium', premiumPromoRouter)
 app.use('/releases', releasesRouter)
 app.use('/f1', f1Router)
+app.use('/football', footballRouter)
 app.use('/tv-link', tvLinkRouter)
 app.use('/skip-segments', skipSegmentsRouter)
 // /sitemap-titles.xml — proxied by the frontend host onto the site's domain
